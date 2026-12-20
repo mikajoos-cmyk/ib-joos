@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ContactSubmission, JobPosition, Project, Service, TeamMember } from './supabase';
+import type { JobPosition, Project, Service, TeamMember } from './supabase';
 import { GEWERKE } from '../content/leistungen';
 
 export type { JobPosition, Project, Service, TeamMember };
@@ -8,8 +8,13 @@ export type { JobPosition, Project, Service, TeamMember };
 // Startseite klein und erlaubt das Vorrendern ohne Datenbankverbindung.
 const db = () => import('./supabase');
 
-export const sendeAnfrage = async (anfrage: ContactSubmission) =>
-  (await db()).submitContactForm(anfrage);
+/** Schickt das Kontaktformular an die Serverfunktion api/anfrage.ts. */
+export const sendeAnfrage = async (anfrage: Record<string, string>) =>
+  (await fetch('/api/anfrage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(anfrage),
+  })).ok;
 
 const zwischenspeicher = new Map<string, Promise<unknown>>();
 

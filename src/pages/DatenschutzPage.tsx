@@ -172,6 +172,15 @@ const DatenschutzPage = () => (
             E-Mail bzw. dem Anruf übermittelten personenbezogenen Daten gespeichert.
           </p>
           <p>
+            Zusätzlich werden die Angaben aus dem Kontaktformular per E-Mail an unser Büro
+            weitergeleitet. Dafür nutzen wir den Versanddienst Resend der Plus Five Five, Inc., 2261
+            Market Street #5039, San Francisco, CA 94114, USA. Mit dem Anbieter besteht ein Vertrag
+            über Auftragsverarbeitung nach Art. 28 DSGVO (Data Processing Addendum), der Bestandteil
+            der Nutzungsbedingungen von Resend ist. Die Daten werden dabei in den USA verarbeitet;
+            die Übermittlung wird auf die EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO)
+            gestützt.
+          </p>
+          <p>
             Zweck der Verarbeitung ist die Bearbeitung der Kontaktanfrage. Rechtsgrundlage
             ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage auf den Abschluss oder die
             Durchführung eines Vertrags gerichtet ist, im Übrigen Art. 6 Abs. 1 lit. f DSGVO

@@ -177,6 +177,7 @@ CREATE POLICY "Allow authenticated delete" ON storage.objects FOR DELETE TO auth
 - `/src/content/seiten.ts` - Titel, Beschreibungen und strukturierte Daten je Seite
 - `/src/lib/site.ts` - Adresse, Telefon, Bürozeiten (an einer Stelle gepflegt)
 - `/src/lib` - Utility-Funktionen und Supabase-Client
+- `/api/anfrage.ts` - speichert Kontaktanfragen und mailt sie an info@ib-joos-gmbh.de (braucht `RESEND_API_KEY` bei Vercel)
 - `/scripts/prerender.mjs` - erzeugt nach dem Build HTML, `sitemap.xml` und `robots.txt`
 - `/src/components/ui` - UI-Komponenten (Buttons, Cards, etc.)
 

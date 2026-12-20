@@ -88,24 +88,6 @@ export const getProjects = async (): Promise<Project[]> => {
   }
 };
 
-export const submitContactForm = async (submission: ContactSubmission): Promise<{ success: boolean; error?: any }> => {
-  try {
-    const { error } = await supabase
-      .from('contact_submissions')
-      .insert([submission]);
-
-    if (error) {
-      console.error('Error submitting contact form:', error);
-      return { success: false, error };
-    }
-
-    return { success: true };
-  } catch (err) {
-    console.error('Error submitting contact form:', err);
-    return { success: false, error: err };
-  }
-};
-
 export const getContactSubmissions = async (): Promise<ContactSubmission[]> => {
   try {
     const { data, error } = await supabase

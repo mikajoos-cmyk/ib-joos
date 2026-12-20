@@ -4,7 +4,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { SITE } from '../lib/site';
 import { sendeAnfrage } from '../lib/daten';
 
-const LEER = { name: '', email: '', phone: '', subject: '', message: '' };
+const LEER = { name: '', email: '', phone: '', subject: '', message: '', website: '' };
 
 const FELDER = [
   { id: 'name', label: 'Name', type: 'text', auto: 'name', pflicht: true },
@@ -23,7 +23,7 @@ const ContactForm = ({ betreff = '' }: { betreff?: string }) => {
   const absenden = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sendet');
-    const ok = await sendeAnfrage(daten).then((r) => r.success, () => false);
+    const ok = await sendeAnfrage(daten).catch(() => false);
     if (ok) setDaten(LEER);
     setStatus(ok ? 'gesendet' : 'fehler');
   };
@@ -59,6 +59,11 @@ const ContactForm = ({ betreff = '' }: { betreff?: string }) => {
             />
           </div>
         ))}
+        {/* Falle für Spam-Bots, für Menschen unsichtbar */}
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <label htmlFor="website">Dieses Feld bitte frei lassen</label>
+          <input id="website" name="website" tabIndex={-1} autoComplete="off" value={daten.website} onChange={aendern} />
+        </div>
         <div className="sm:col-span-2">
           <label htmlFor="message" className="font-medium">Worum geht es?</label>
           <textarea
