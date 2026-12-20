@@ -1,4 +1,4 @@
-/* Schriftarten werden lokal über @fontsource in src/index.tsx eingebunden */
+/* Schriftarten werden lokal über @fontsource in src/fonts.ts eingebunden */
 
 @tailwind base;
 @tailwind components;
@@ -7,12 +7,12 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 210 15% 15%;
+    --foreground: 197 44% 13%;
     
-    --primary: 210 75% 45%;
+    --primary: 220 73% 45%;
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 210 60% 35%;
+    --secondary: 197 44% 13%;
     --secondary-foreground: 0 0% 100%;
     
     --tertiary: 200 10% 95%;
@@ -38,15 +38,15 @@
     --muted: 210 10% 90%;
     --muted-foreground: 210 10% 30%;
     
-    --accent: 210 75% 45%;
+    --accent: 220 73% 45%;
     --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 210 8% 80%;
-    --input: 210 8% 80%;
-    --ring: 210 75% 45%;
+    --border: 197 14% 82%;
+    --input: 197 12% 62%;
+    --ring: 220 73% 45%;
     
     --card: 0 0% 100%;
     --card-foreground: 210 15% 15%;
@@ -54,7 +54,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 210 15% 15%;
     
-    --radius: 8px;
+    --radius: 4px;
   }
 }
 
@@ -72,6 +72,112 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans text-foreground;
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply text-[1.0625rem] leading-[1.65] antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.strom');
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: theme('colors.strom');
+    color: theme('colors.tusche');
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .h-xl {
+    @apply font-sans font-semibold tracking-[-0.015em] text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] leading-[1.02];
+  }
+
+  .h-lg {
+    @apply font-sans font-semibold tracking-[-0.01em] text-[clamp(2rem,1.5rem+2vw,3.125rem)] leading-[1.08];
+  }
+
+  .h-md {
+    @apply font-sans font-semibold text-[clamp(1.375rem,1.2rem+0.7vw,1.75rem)] leading-tight;
+  }
+
+  .lead {
+    @apply text-[clamp(1.125rem,1.05rem+0.35vw,1.3125rem)] leading-[1.55];
+  }
+
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 whitespace-nowrap rounded px-6 font-sans text-[1.0625rem] font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-vorlauf {
+    @apply bg-vorlauf text-white hover:bg-[#AE2D1B];
+  }
+
+  .btn-linie {
+    @apply border-[1.5px] border-current hover:bg-tusche hover:text-white hover:border-tusche;
+  }
+
+  .textlink {
+    @apply font-medium text-ruecklauf underline decoration-[1.5px] underline-offset-4 hover:text-tusche;
+  }
+
+  .feld {
+    @apply mt-2 block w-full rounded border border-input bg-white px-4 py-3 text-base text-tusche transition-colors focus:border-ruecklauf focus:outline-none focus:ring-2 focus:ring-ruecklauf/30;
+  }
+
+  /* Zeichnungen */
+  .medium {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: butt;
+  }
+
+  .stroemung {
+    fill: none;
+    stroke: #fff;
+    stroke-linejoin: round;
+    stroke-dasharray: 5 19;
+    animation: stroemung 1.5s linear infinite;
+  }
+
+  .plantext {
+    @apply font-plan font-medium;
+  }
+}
+
+@keyframes stroemung {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroemung {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto !important;
   }
 }

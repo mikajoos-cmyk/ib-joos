@@ -7,7 +7,7 @@ Moderne Website für ein Ingenieurbüro im Heizungs-, Lüftungs- und Sanitärber
 - Responsive Design
 - Dynamische Inhalte aus Supabase
 - Projekte, Stellenanzeigen und Team-Mitglieder werden aus der Datenbank geladen
-- Moderne Animationen mit Framer Motion
+- Jede Seite wird beim Build als fertiges HTML ausgegeben (SEO), samt Sitemap und strukturierten Daten
 - TypeScript & React
 
 ## Setup
@@ -22,13 +22,11 @@ npm install
 
 **Wichtig:** Um die Supabase-Integration zu nutzen, müssen Sie Ihre Supabase-Credentials konfigurieren.
 
-Öffnen Sie `src/lib/supabase.ts` und ersetzen Sie die Platzhalter:
+Tragen Sie die Werte in der Datei `.env` ein (und bei Vercel als Umgebungsvariablen):
 
-```typescript
-export const supabase = createClient(
-  'https://your-project.supabase.co',  // Ihre Supabase URL
-  'your-anon-key'                       // Ihr Supabase Anon Key
-);
+```
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
 ```
 
 ### 3. Datenbank-Tabellen erstellen
@@ -139,57 +137,15 @@ CREATE POLICY "Allow authenticated update on services" ON services FOR UPDATE TO
 CREATE POLICY "Allow authenticated delete on services" ON services FOR DELETE TO authenticated USING (true);
 ```
 
-### 4. Beispieldaten einfügen (optional)
-
-```sql
--- Beispiel-Projekt
-INSERT INTO projects (title, location, description, image, category, year, details, challenges, solution)
-VALUES (
-  'Bürokomplex Berlin Mitte',
-  'Berlin',
-  'Komplette HLS-Planung für modernes Bürogebäude mit 5.000 m²',
-  'https://c.animaapp.com/mlqcq0lzeGbSwA/img/ai_7.png',
-  'Gewerbe',
-  '2023',
-  ARRAY['Fläche: 5.000 m²', 'Energieeffizienzklasse: A+', 'Wärmepumpen-System mit Erdwärme'],
-  'Die Herausforderung bestand darin, ein energieeffizientes System zu entwickeln.',
-  'Durch den Einsatz einer Wärmepumpe konnten wir eine Energieeinsparung von 40% erreichen.'
-);
-
--- Beispiel-Stellenanzeige
-INSERT INTO job_positions (title, location, type, description, responsibilities, requirements, benefits, salary, start_date)
-VALUES (
-  'Projektingenieur HLS (m/w/d)',
-  'Berlin',
-  'Vollzeit',
-  'Wir suchen einen erfahrenen Projektingenieur für die Planung und Umsetzung von HLS-Projekten.',
-  ARRAY['Eigenverantwortliche Planung und Projektierung von HLS-Anlagen', 'Technische Leitung von Projekten', 'Koordination mit Architekten und Fachplanern'],
-  ARRAY['Abgeschlossenes Studium im Bereich Versorgungstechnik', 'Mehrjährige Berufserfahrung in der HLS-Planung', 'Fundierte Kenntnisse in CAD-Software'],
-  ARRAY['Attraktives Gehalt', 'Flexible Arbeitszeiten', 'Weiterbildungsmöglichkeiten'],
-  '55.000 - 75.000 € p.a.',
-  'Ab sofort oder nach Vereinbarung'
-);
-
--- Beispiel-Leistung
-INSERT INTO services (title, description, icon, image, details)
-VALUES (
-  'Heizung',
-  'Moderne Heizsysteme für optimale Energieeffizienz und Komfort.',
-  'Flame',
-  'https://c.animaapp.com/mlqcq0lzeGbSwA/img/ai_3.png',
-  ARRAY['Planung und Installation von Heizungsanlagen', 'Wärmepumpen und Solarthermie', 'Brennwerttechnik und Hybridheizungen', 'Wartung und Optimierung bestehender Systeme']
-);
-```
-
-### 5. Development Server starten
+### 4. Development Server starten
 
 ```bash
 npm run dev
 ```
 
-Die Website ist dann unter [http://localhost:5173/](http://localhost:5173/) erreichbar.
+Die Website ist dann unter [http://localhost:5174/](http://localhost:5174/) erreichbar.
 
-### 6. Supabase Storage konfigurieren
+### 5. Supabase Storage konfigurieren
 
 Um Bilder hochladen zu können, müssen Sie einen Storage-Bucket in Supabase erstellen und die entsprechenden RLS-Richtlinien (Row Level Security) festlegen.
 
@@ -216,7 +172,12 @@ CREATE POLICY "Allow authenticated delete" ON storage.objects FOR DELETE TO auth
 
 - `/src/pages` - Alle Seiten (Home, Leistungen, Projekte, etc.)
 - `/src/components` - Wiederverwendbare Komponenten
+- `/src/components/zeichnungen` - Gebäudeschnitt, Anlagenschemata und Lageplan als SVG
+- `/src/content/leistungen.ts` - Texte der Leistungsseiten und häufige Fragen
+- `/src/content/seiten.ts` - Titel, Beschreibungen und strukturierte Daten je Seite
+- `/src/lib/site.ts` - Adresse, Telefon, Bürozeiten (an einer Stelle gepflegt)
 - `/src/lib` - Utility-Funktionen und Supabase-Client
+- `/scripts/prerender.mjs` - erzeugt nach dem Build HTML, `sitemap.xml` und `robots.txt`
 - `/src/components/ui` - UI-Komponenten (Buttons, Cards, etc.)
 
 ## Datenbank-Schema
@@ -283,7 +244,7 @@ Die Website verfügt über ein vollständiges Admin-Panel zur Verwaltung aller I
 
 - **Projekte verwalten**: Erstellen, bearbeiten und löschen Sie Projekte
 - **Stellenanzeigen verwalten**: Verwalten Sie alle offenen Stellen
-- **Leistungen verwalten**: Bearbeiten Sie die angebotenen Leistungen
+- **Leistungen verwalten**: Zusätzliche Leistungen neben den vier fest ausgearbeiteten Gewerken
 - **Team verwalten**: Fügen Sie Team-Mitglieder hinzu oder bearbeiten Sie diese
 
 ### Supabase Authentication einrichten
@@ -323,7 +284,7 @@ CREATE POLICY "Allow authenticated users to delete team_members" ON team_members
 
 ## Hinweis zur Supabase-Integration
 
-Die Website ist so konfiguriert, dass sie auch ohne Supabase-Verbindung funktioniert. Wenn keine Daten aus der Datenbank geladen werden können, werden Mock-Daten angezeigt. Um die volle Funktionalität inkl. Admin-Panel zu nutzen, konfigurieren Sie bitte Ihre Supabase-Credentials wie oben beschrieben.
+Projekte, Stellen, Team und weitere Leistungen kommen aus der Datenbank. Ist eine Tabelle leer, blendet die Website den Bereich aus. Neue Projekte und Stellen stehen sofort auf der Website, in die Sitemap kommen sie beim nächsten Build.
 
 ## Build für Production
 

@@ -1,185 +1,97 @@
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Target, Users, Award, TrendingUp } from 'lucide-react';
+import Layout from '../components/Layout';
+import PageHead from '../components/PageHead';
+import Kontaktblock from '../components/Kontaktblock';
+import Lageplan from '../components/zeichnungen/Lageplan';
+import { SITE } from '../lib/site';
+import { useTeam } from '../lib/daten';
 
-const values = [
+const GRUNDSAETZE = [
   {
-    icon: Target,
-    title: 'Präzision',
-    description:
-      'Wir arbeiten mit höchster Genauigkeit und Sorgfalt, um technische Exzellenz zu gewährleisten.',
+    titel: 'Rechnen, bevor gezeichnet wird',
+    text: 'Heizlast, Luftmengen und Rohrnetz bestimmen die Anlage. So wird sie weder zu groß noch zu knapp.',
   },
   {
-    icon: Users,
-    title: 'Teamwork',
-    description:
-      'Unser erfahrenes Team arbeitet Hand in Hand, um optimale Ergebnisse zu erzielen.',
+    titel: 'Alle Gewerke auf einem Plan',
+    text: 'Heizung, Lüftung und Sanitär brauchen dieselben Schächte. Wir stimmen sie ab, solange Änderungen nur einen Strich auf dem Papier kosten.',
   },
   {
-    icon: Award,
-    title: 'Qualität',
-    description:
-      'Höchste Qualitätsstandards sind die Grundlage unserer Arbeit und unseres Erfolgs.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Innovation',
-    description:
-      'Wir setzen auf modernste Technologien und innovative Lösungen für nachhaltige Ergebnisse.',
+    titel: 'Bis zur Abnahme dabei',
+    text: 'Auf Wunsch übernehmen wir Bauüberwachung, Bauleitung, Abnahme und die Prüfung der Abrechnung.',
   },
 ];
 
 const UeberUnsPage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const team = useTeam();
 
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main>
-        <section className="pt-32 pb-16 bg-gradient-2">
-          <div className="container mx-auto px-8 lg:px-16">
-            <motion.div
-              className="text-center max-w-4xl mx-auto"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900">
-                Über uns
-              </h1>
-              <p className="text-gray-700 text-lg leading-relaxed">
-                Mit über 20 Jahren Erfahrung sind wir Ihr zuverlässiger Partner für technische
-                Gebäudeausrüstung. Lernen Sie unser Team und unsere Werte kennen.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+    <Layout>
+      <PageHead titel="Planung aus Dettingen an der Erms" ausschnitt="900 400 280 220">
+        <p>
+          Das Ingenieurbüro Joos plant seit über 20 Jahren Heizungs-, Lüftungs-, Klima- und
+          Sanitäranlagen. Wir sind ein Team von drei Personen und begleiten Vorhaben von der ersten
+          Berechnung bis zur Abnahme.
+        </p>
+      </PageHead>
 
-        <section className="py-24 bg-neutral">
-          <div className="container mx-auto px-8 lg:px-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-24">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900">
-                  Unsere Geschichte
-                </h2>
-                <p className="text-gray-700 text-lg leading-relaxed mb-6">
-                  Seit über 20 Jahren steht Ingenieurbüro Joos GmbH für technische Exzellenz im Bereich
-                  Heizung, Lüftung und Sanitär.
-                </p>
-                <p className="text-gray-700 text-lg leading-relaxed mb-6">
-                  Unser Erfolg basiert auf der Kombination aus fundiertem Fachwissen, innovativen
-                  Lösungen und einem engagierten Team von Spezialisten. Wir haben hunderte Projekte
-                  erfolgreich realisiert – von Wohngebäuden über Gewerbeimmobilien bis hin zu
-                  komplexen Industrieanlagen.
-                </p>
-
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              >
-                <img
-                  src="https://c.animaapp.com/mlqcq0lzeGbSwA/img/ai_2.png"
-                  alt="Ingenieure bei Planung"
-                  className="w-full h-auto rounded-lg shadow-lg"
-                  loading="lazy"
-                />
-              </motion.div>
-            </div>
-
-            <motion.div
-              className="mb-16"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-900">
-                Unsere Werte
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {values.map((value, index) => {
-                  const Icon = value.icon;
-                  return (
-                    <motion.div
-                      key={value.title}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: index * 0.1 }}
-                    >
-                      <Card className="text-center h-full bg-card text-card-foreground">
-                        <CardHeader>
-                          <div className="flex justify-center mb-4">
-                            <Icon size={48} strokeWidth={1.5} className="text-primary" />
-                          </div>
-                          <CardTitle className="text-xl font-semibold text-gray-900">
-                            {value.title}
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="text-gray-700 leading-relaxed">{value.description}</p>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  );
-                })}
+      <section className="py-16 lg:py-24">
+        <div className="wrap">
+          <h2 className="h-lg">So arbeiten wir</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3 lg:gap-14">
+            {GRUNDSAETZE.map((g) => (
+              <div key={g.titel} className="border-t-[3px] border-tusche pt-5">
+                <h3 className="h-md">{g.titel}</h3>
+                <p className="mt-3">{g.text}</p>
               </div>
-            </motion.div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="py-24 bg-tertiary">
-          <div className="container mx-auto px-8 lg:px-16">
-            <motion.div
-              className="max-w-4xl mx-auto text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900">
-                Unser Team
-              </h2>
-              <p className="text-gray-700 text-lg leading-relaxed mb-8">
-                Unser Team besteht aus hochqualifizierten Ingenieuren, Technikern und
-                Projektmanagern, die mit Leidenschaft und Expertise an jedem Projekt arbeiten. Wir
-                investieren kontinuierlich in die Weiterbildung unserer Mitarbeiter, um stets auf
-                dem neuesten Stand der Technik zu sein.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-                <div className="text-center">
-                  <p className="text-5xl font-bold text-primary mb-2">3</p>
-                  <p className="text-gray-700 text-lg">Mitarbeiter</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-5xl font-bold text-primary mb-2">20+</p>
-                  <p className="text-gray-700 text-lg">Jahre Erfahrung</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-5xl font-bold text-primary mb-2">500+</p>
-                  <p className="text-gray-700 text-lg">Projekte</p>
-                </div>
-              </div>
-            </motion.div>
+      <section className="bg-blatt py-16 lg:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+          <h2 className="h-lg">Ihre Ansprechpartner</h2>
+          {team?.length ? (
+            <ul className="grid gap-10 sm:grid-cols-2">
+              {team.map((t) => (
+                <li key={t.id}>
+                  {t.image && <img src={t.image} alt={t.name} loading="lazy" className="mb-4 aspect-[4/5] w-full rounded object-cover" />}
+                  <h3 className="h-md">{t.name}</h3>
+                  <p className="font-medium text-tusche/75">{t.position}</p>
+                  {t.bio && <p className="mt-2">{t.bio}</p>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="border-b border-tusche/20">
+              {SITE.directors.map((name) => (
+                <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-8 border-t border-tusche/20 py-6">
+                  <h3 className="font-sans text-[clamp(1.75rem,1.4rem+1.5vw,2.5rem)] font-semibold">{name}</h3>
+                  <p className="text-lg">Geschäftsführer</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-himmel py-16 lg:py-24">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="h-lg">Zwischen Metzingen und Bad Urach</h2>
+            <p className="lead mt-5">
+              Unser Büro liegt im Ermstal im Landkreis Reutlingen. Reutlingen, Metzingen, Bad Urach,
+              Nürtingen und Tübingen sind von hier aus schnell erreicht.
+            </p>
+            <address className="mt-6 text-lg not-italic">
+              {SITE.street}<br />{SITE.zip} {SITE.city}
+            </address>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+          <Lageplan className="mx-auto h-auto w-full max-w-xl" />
+        </div>
+      </section>
+
+      <Kontaktblock />
+    </Layout>
   );
 };
 

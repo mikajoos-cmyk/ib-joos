@@ -1,141 +1,87 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Flame, Wind, Droplet, Zap, CheckCircle2, ArrowRight } from 'lucide-react';
-import { getServices, type Service } from '../lib/supabase';
-
-const iconMap: Record<string, any> = {
-  Flame,
-  Wind,
-  Droplet,
-  Zap,
-};
+import { Link } from 'react-router-dom';
+import Layout from '../components/Layout';
+import PageHead from '../components/PageHead';
+import Kontaktblock from '../components/Kontaktblock';
+import Strichliste from '../components/Strichliste';
+import { SCHEMA } from '../components/zeichnungen/Schemata';
+import { GEWERKE, THEMEN, leistungPfad } from '../content/leistungen';
+import { useWeitereLeistungen } from '../lib/daten';
 
 const LeistungenPage = () => {
-  const navigate = useNavigate();
-  const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    loadServices();
-  }, []);
-
-  const loadServices = async () => {
-    setLoading(true);
-    const data = await getServices();
-    setServices(data);
-    setLoading(false);
-  };
-
-  const handleAnfrage = (serviceTitle: string) => {
-    navigate('/kontakt', { state: { subject: `Anfrage: ${serviceTitle}` } });
-  };
+  const weitere = useWeitereLeistungen();
 
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main>
-        <section className="pt-32 pb-16 bg-gradient-2">
-          <div className="container mx-auto px-8 lg:px-16">
-            <motion.div
-              className="text-center max-w-4xl mx-auto"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900">
-                Unsere Leistungen
-              </h1>
-              <p className="text-gray-700 text-lg leading-relaxed">
-                Von der Planung bis zur Umsetzung bieten wir umfassende Lösungen für alle Bereiche
-                der technischen Gebäudeausrüstung. Unsere Expertise garantiert höchste Qualität und
-                Effizienz.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+    <Layout>
+      <PageHead titel="HLS-Planung aus einer Hand" ausschnitt="690 290 480 290">
+        <p>
+          Heizung, Lüftung und Sanitär teilen sich Schächte, Decken und den Technikraum. Wir planen
+          die Gewerke gemeinsam, damit sie sich auf der Baustelle nicht in die Quere kommen.
+        </p>
+      </PageHead>
 
-        <section className="py-24 bg-neutral">
-          <div className="container mx-auto px-8 lg:px-16">
-            {loading ? (
-              <div className="text-center py-12">
-                <p className="text-gray-700 text-lg">Leistungen werden geladen...</p>
+      <div className="wrap">
+        {GEWERKE.map((g) => {
+          const Schema = SCHEMA[g.slug];
+          return (
+            <section
+              key={g.slug}
+              className="grid gap-10 border-b border-tusche/15 py-16 last:border-b-0 lg:grid-cols-2 lg:gap-20 lg:py-24"
+            >
+              <div>
+                <h2 className="h-lg">{g.name}</h2>
+                <p className="lead mt-5">{g.kurz}</p>
+                <Strichliste punkte={g.umfang} className="mt-6" />
+                <Link to={leistungPfad(g.slug)} className="btn btn-linie mt-8">
+                  {g.name} im Detail
+                </Link>
               </div>
-            ) : (
-              <div className="space-y-24">
-                {services.map((service, index) => {
-                  const Icon = iconMap[service.icon] || Flame;
-                  const isEven = index % 2 === 0;
-                  return (
-                    <motion.div
-                      key={service.id}
-                      className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center ${
-                        isEven ? '' : 'lg:grid-flow-dense'
-                      }`}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-100px' }}
-                      transition={{ duration: 0.8 }}
-                    >
-                      <div className={isEven ? '' : 'lg:col-start-2'}>
-                        <Card className="bg-card text-card-foreground">
-                          <CardHeader>
-                            <div className="mb-4">
-                              <Icon size={56} strokeWidth={1.5} className="text-primary" />
-                            </div>
-                            <CardTitle className="text-3xl font-bold text-gray-900">
-                              {service.title}
-                            </CardTitle>
-                            <CardDescription className="text-lg text-gray-700">
-                              {service.description}
-                            </CardDescription>
-                          </CardHeader>
-                          <CardContent>
-                            <ul className="space-y-3 mb-6">
-                              {service.details.map((detail, idx) => (
-                                <li key={idx} className="flex items-start gap-3">
-                                  <CheckCircle2
-                                    size={24}
-                                    strokeWidth={1.5}
-                                    className="text-primary flex-shrink-0 mt-0.5"
-                                  />
-                                  <span className="text-gray-700">{detail}</span>
-                                </li>
-                              ))}
-                            </ul>
-                            <Button
-                              onClick={() => handleAnfrage(service.title)}
-                              className="w-full bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 ease-in-out"
-                            >
-                              Anfrage stellen
-                              <ArrowRight size={20} strokeWidth={1.5} className="ml-2" />
-                            </Button>
-                          </CardContent>
-                        </Card>
-                      </div>
-                      <div className={isEven ? '' : 'lg:col-start-1 lg:row-start-1'}>
-                        <img
-                          src={service.image}
-                          alt={service.title}
-                          className="w-full h-auto rounded-lg shadow-lg"
-                          loading="lazy"
-                        />
-                      </div>
-                    </motion.div>
-                  );
-                })}
+              <div className="self-center">
+                <Schema />
               </div>
-            )}
+            </section>
+          );
+        })}
+      </div>
+
+      <section className="bg-blatt py-20 lg:py-28">
+        <div className="wrap">
+          <h2 className="h-lg">Berechnungen und Nachweise</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3 lg:gap-14">
+            {THEMEN.map((t) => (
+              <div key={t.slug} className="border-t-[3px] border-tusche pt-5">
+                <h3 className="h-md">{t.name}</h3>
+                <p className="mt-3">{t.kurz}</p>
+                <Link to={leistungPfad(t.slug)} className="textlink mt-4 inline-block">
+                  {t.name} im Detail
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {!!weitere?.length && (
+        <section className="py-20 lg:py-28">
+          <div className="wrap">
+            <h2 className="h-lg">Weitere Leistungen</h2>
+            <div className="mt-10 grid gap-10 md:grid-cols-2">
+              {weitere.map((s) => (
+                <div key={s.id}>
+                  {s.image && (
+                    <img src={s.image} alt={s.title} loading="lazy" className="mb-5 aspect-[16/9] w-full rounded object-cover" />
+                  )}
+                  <h3 className="h-md">{s.title}</h3>
+                  <p className="mt-3">{s.description}</p>
+                  <Strichliste punkte={s.details} className="mt-4" />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+      )}
+
+      <Kontaktblock />
+    </Layout>
   );
 };
 

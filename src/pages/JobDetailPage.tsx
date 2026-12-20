@@ -1,256 +1,67 @@
-import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, MapPin, Clock, Briefcase, CheckCircle2, Mail } from 'lucide-react';
-import { getJobPositionById, type JobPosition } from '../lib/supabase';
+import { Link, useParams } from 'react-router-dom';
+import Layout from '../components/Layout';
+import PageHead from '../components/PageHead';
+import Strichliste from '../components/Strichliste';
+import { SITE } from '../lib/site';
+import { useStelle } from '../lib/daten';
+import NotFoundPage from './NotFoundPage';
 
 const JobDetailPage = () => {
-  const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const [job, setJob] = useState<JobPosition | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { id = '' } = useParams();
+  const stelle = useStelle(id);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    if (id) {
-      loadJob(id);
-    }
-  }, [id]);
-
-  const loadJob = async (jobId: string) => {
-    setLoading(true);
-    const data = await getJobPositionById(jobId);
-    setJob(data);
-    setLoading(false);
-  };
-
-  const handleApply = () => {
-    if (job) {
-      navigate('/kontakt', { state: { subject: `Bewerbung: ${job.title}` } });
-    }
-  };
-
-  if (loading) {
+  if (stelle === null) return <NotFoundPage />;
+  if (!stelle) {
     return (
-      <div className="min-h-screen">
-        <Header />
-        <main className="pt-32 pb-24">
-          <div className="container mx-auto px-8 lg:px-16 text-center">
-            <p className="text-gray-700 text-lg">Stellenanzeige wird geladen...</p>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
-  if (!job) {
-    return (
-      <div className="min-h-screen">
-        <Header />
-        <main className="pt-32 pb-24">
-          <div className="container mx-auto px-8 lg:px-16 text-center">
-            <h1 className="text-4xl font-bold mb-6 text-gray-900">Stellenanzeige nicht gefunden</h1>
-            <Button
-              onClick={() => navigate('/karriere')}
-              className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 ease-in-out"
-            >
-              <ArrowLeft size={20} strokeWidth={1.5} className="mr-2" />
-              Zurück zu Karriere
-            </Button>
-          </div>
-        </main>
-        <Footer />
-      </div>
+      <Layout meta={{ titel: 'Stellenangebot | Ingenieurbüro Joos', text: '' }}>
+        <p role="status" className="wrap py-32">Stellenangebot wird geladen …</p>
+      </Layout>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main>
-        <section className="pt-32 pb-16 bg-gradient-2">
-          <div className="container mx-auto px-8 lg:px-16">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <Button
-                onClick={() => navigate('/karriere')}
-                variant="ghost"
-                className="mb-8 text-gray-700 hover:text-primary hover:bg-transparent transition-colors duration-200"
-              >
-                <ArrowLeft size={20} strokeWidth={1.5} className="mr-2" />
-                Zurück zu Karriere
-              </Button>
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900">
-                {job.title}
-              </h1>
-
-              <div className="flex flex-wrap gap-6 text-gray-700">
-                <div className="flex items-center gap-2">
-                  <MapPin size={20} strokeWidth={1.5} className="text-primary" />
-                  <span>{job.location}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock size={20} strokeWidth={1.5} className="text-primary" />
-                  <span>{job.type}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Briefcase size={20} strokeWidth={1.5} className="text-primary" />
-                  <span>Ingenieurbüro Joos GmbH</span>
-                </div>
+    <Layout meta={{ titel: `${stelle.title} in ${stelle.location} | Ingenieurbüro Joos`, text: stelle.description }}>
+      <PageHead titel={stelle.title} zurueck={{ name: 'Alle Stellen', pfad: '/karriere' }}>
+        <p>{stelle.description}</p>
+      </PageHead>
+      <div className="wrap grid gap-14 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20 lg:py-24">
+        <div className="max-w-[42rem] space-y-12">
+          {([
+            ['Ihre Aufgaben', stelle.responsibilities],
+            ['Ihr Profil', stelle.requirements],
+            ['Wir bieten', stelle.benefits],
+          ] as const).map(([titel, punkte]) => !!punkte?.length && (
+            <section key={titel}>
+              <h2 className="h-md">{titel}</h2>
+              <Strichliste punkte={punkte} className="mt-4 text-lg" />
+            </section>
+          ))}
+        </div>
+        <aside className="self-start rounded bg-himmel p-7 sm:p-9">
+          <dl className="space-y-3 text-lg">
+            {[
+              ['Ort', stelle.location],
+              ['Umfang', stelle.type],
+              ['Gehalt', stelle.salary],
+              ['Beginn', stelle.start_date],
+            ].filter(([, wert]) => wert).map(([name, wert]) => (
+              <div key={name} className="flex justify-between gap-6">
+                <dt className="text-tusche/75">{name}</dt>
+                <dd className="text-right font-medium">{wert}</dd>
               </div>
-            </motion.div>
-          </div>
-        </section>
-
-        <section className="py-24 bg-neutral">
-          <div className="container mx-auto px-8 lg:px-16">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              <motion.div
-                className="lg:col-span-2 space-y-12"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              >
-                <div>
-                  <h2 className="text-3xl font-bold mb-6 text-gray-900">Über die Position</h2>
-                  <p className="text-gray-700 text-lg leading-relaxed">{job.description}</p>
-                </div>
-
-                {job.responsibilities && job.responsibilities.length > 0 && (
-                  <div>
-                    <h3 className="text-2xl font-bold mb-6 text-gray-900">Ihre Aufgaben</h3>
-                    <ul className="space-y-3">
-                      {job.responsibilities.map((responsibility, index) => (
-                        <li key={index} className="flex items-start gap-3">
-                          <CheckCircle2
-                            size={24}
-                            strokeWidth={1.5}
-                            className="text-primary flex-shrink-0 mt-0.5"
-                          />
-                          <span className="text-gray-700 leading-relaxed">{responsibility}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {job.requirements && job.requirements.length > 0 && (
-                  <div>
-                    <h3 className="text-2xl font-bold mb-6 text-gray-900">Ihr Profil</h3>
-                    <ul className="space-y-3">
-                      {job.requirements.map((requirement, index) => (
-                        <li key={index} className="flex items-start gap-3">
-                          <CheckCircle2
-                            size={24}
-                            strokeWidth={1.5}
-                            className="text-primary flex-shrink-0 mt-0.5"
-                          />
-                          <span className="text-gray-700 leading-relaxed">{requirement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {job.benefits && job.benefits.length > 0 && (
-                  <div>
-                    <h3 className="text-2xl font-bold mb-6 text-gray-900">Wir bieten</h3>
-                    <ul className="space-y-3">
-                      {job.benefits.map((benefit, index) => (
-                        <li key={index} className="flex items-start gap-3">
-                          <CheckCircle2
-                            size={24}
-                            strokeWidth={1.5}
-                            className="text-primary flex-shrink-0 mt-0.5"
-                          />
-                          <span className="text-gray-700 leading-relaxed">{benefit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-              >
-                <Card className="sticky top-24 bg-card text-card-foreground">
-                  <CardHeader>
-                    <CardTitle className="text-2xl font-bold text-gray-900">
-                      Jetzt bewerben
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <p className="text-gray-700 leading-relaxed">
-                      Interessiert? Senden Sie uns Ihre Bewerbungsunterlagen und werden Sie Teil
-                      unseres Teams!
-                    </p>
-
-                    <Button
-                      onClick={handleApply}
-                      className="w-full bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 ease-in-out"
-                      size="lg"
-                    >
-                      <Mail size={20} strokeWidth={1.5} className="mr-2" />
-                      Bewerbung senden
-                    </Button>
-
-                    <div className="pt-6 border-t border-border">
-                      <h4 className="font-semibold text-gray-900 mb-4">Kontakt</h4>
-                      <div className="space-y-3 text-sm text-gray-700">
-                        <p>
-                          <strong>Ingenieurbüro Joos GmbH</strong>
-                        </p>
-                        <p>Personalabteilung</p>
-                        <p>
-                          <a
-                            href="mailto:info@ib-joos-gmbh.de"
-                            className="text-primary hover:underline"
-                          >
-                            info@ib-joos-gmbh.de
-                          </a>
-                        </p>
-                        <p>
-                          <a href="tel:0049712388261" className="text-primary hover:underline">
-                            +49 7123 88261
-                          </a>
-                        </p>
-                      </div>
-                    </div>
-
-                    {job.salary && (
-                      <div className="pt-6 border-t border-border">
-                        <h4 className="font-semibold text-gray-900 mb-2">Gehalt</h4>
-                        <p className="text-gray-700">{job.salary}</p>
-                      </div>
-                    )}
-
-                    {job.start_date && (
-                      <div className="pt-6 border-t border-border">
-                        <h4 className="font-semibold text-gray-900 mb-2">Startdatum</h4>
-                        <p className="text-gray-700">{job.start_date}</p>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+            ))}
+          </dl>
+          <Link to="/kontakt" state={{ subject: `Bewerbung: ${stelle.title}` }} className="btn btn-vorlauf mt-8 w-full">
+            Jetzt bewerben
+          </Link>
+          <p className="mt-5">
+            Unterlagen gern per E-Mail an{' '}
+            <a href={`mailto:${SITE.email}`} className="textlink">{SITE.email}</a>, Fragen unter{' '}
+            <a href={SITE.phoneHref} className="textlink">{SITE.phone}</a>.
+          </p>
+        </aside>
+      </div>
+    </Layout>
   );
 };
 

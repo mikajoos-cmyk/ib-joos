@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Lageplan from './zeichnungen/Lageplan';
 
 const STORAGE_KEY = 'ib-joos-maps-consent';
 
@@ -24,8 +23,11 @@ const readStoredConsent = (): boolean => {
  * (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
  */
 const MapEmbed = ({ src, title }: MapEmbedProps) => {
-  const [consented, setConsented] = useState<boolean>(readStoredConsent);
+  const [consented, setConsented] = useState(false);
   const [remember, setRemember] = useState(false);
+
+  // Erst nach dem Hydrieren lesen, damit vorgerendertes HTML und Browser übereinstimmen.
+  useEffect(() => setConsented(readStoredConsent()), []);
 
   const handleConsent = () => {
     if (remember) {
@@ -40,54 +42,39 @@ const MapEmbed = ({ src, title }: MapEmbedProps) => {
 
   if (consented) {
     return (
-      <div className="w-full h-96 rounded-lg overflow-hidden shadow-lg">
-        <iframe
-          src={src}
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title={title}
-        />
-      </div>
+      <iframe
+        src={src}
+        className="block h-[30rem] w-full rounded border-0"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        title={title}
+      />
     );
   }
 
   return (
-    <div className="w-full h-96 rounded-lg overflow-hidden shadow-lg border border-gray-300 bg-gray-100 flex items-center justify-center p-8">
-      <div className="max-w-md text-center space-y-4">
-        <div className="flex justify-center">
-          <MapPin size={40} strokeWidth={1.5} className="text-primary" />
-        </div>
-        <p className="text-gray-700 text-sm leading-relaxed">
-          Beim Laden der Karte werden Daten – unter anderem Ihre IP-Adresse – an Google
-          übertragen; dabei findet eine Übermittlung in die USA statt. Details finden Sie in
-          unserer{' '}
-          <Link
-            to="/datenschutz"
-            className="text-primary hover:text-secondary underline transition-colors duration-200"
-          >
-            Datenschutzerklärung
-          </Link>
-          .
+    <div className="grid items-center gap-8 rounded bg-white p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+      <Lageplan className="mx-auto h-auto w-full max-w-md" />
+      <div>
+        <h3 className="h-md">Route planen</h3>
+        <p className="mt-4">
+          Beim Laden der Karte werden Daten, unter anderem Ihre IP-Adresse, an Google übertragen.
+          Dabei findet eine Übermittlung in die USA statt. Details stehen in unserer{' '}
+          <Link to="/datenschutz" className="textlink">Datenschutzerklärung</Link>.
         </p>
-        <label className="flex items-center justify-center gap-2 text-sm text-gray-700">
+        <label className="mt-5 flex items-start gap-3">
           <input
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+            className="mt-1 h-5 w-5 shrink-0 accent-ruecklauf"
           />
           Meine Auswahl für zukünftige Besuche merken
         </label>
-        <Button
-          onClick={handleConsent}
-          className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 ease-in-out"
-        >
+        <button type="button" onClick={handleConsent} className="btn btn-linie mt-6">
           Google Maps laden
-        </Button>
+        </button>
       </div>
     </div>
   );

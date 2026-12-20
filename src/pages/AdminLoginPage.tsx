@@ -50,7 +50,7 @@ const AdminLoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-2 flex items-center justify-center p-8">
+    <div className="min-h-screen bg-himmel flex items-center justify-center p-8">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}

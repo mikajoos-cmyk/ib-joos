@@ -125,7 +125,13 @@ const ServicesAdmin = () => {
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold text-gray-900">Leistungen verwalten</h2>
+        <div className="max-w-2xl pr-8">
+          <h2 className="text-3xl font-bold text-gray-900">Leistungen verwalten</h2>
+          <p className="mt-2 text-gray-700">
+            Heizung, Lüftung, Sanitär und Energie haben eigene, fest ausgearbeitete Seiten. Neu
+            angelegte Einträge erscheinen auf der Seite „Leistungen“ unter „Weitere Leistungen“.
+          </p>
+        </div>
         <Button onClick={handleNew} className="bg-primary text-primary-foreground">
           <Plus size={20} strokeWidth={1.5} className="mr-2" />
           Neue Leistung

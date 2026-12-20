@@ -28,6 +28,16 @@ module.exports = {
           DEFAULT: "hsl(var(--neutral))",
           foreground: "hsl(var(--neutral-foreground))",
         },
+        // Planfarben: Grund, Tusche und die Medien im Gebäude
+        himmel: "#E6EDEF",
+        blatt: "#F7F9F9",
+        tusche: "#12262E",
+        erde: "#1B343D",
+        vorlauf: "#CF3A25",
+        ruecklauf: "#1F55C4",
+        luft: "#0F7F93",
+        wasser: "#17794B",
+        strom: "#F2B01E",
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
         gray: {
@@ -64,9 +74,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['"IBM Plex Sans"', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'monospace'],
-        body: ['"Lato"', 'sans-serif'],
+        sans: ['"Barlow Semi Condensed"', '"Arial Narrow"', 'sans-serif'],
+        plan: ['"Barlow Condensed"', '"Arial Narrow"', 'sans-serif'],
+        body: ['"Barlow"', 'Arial', 'sans-serif'],
       },
       spacing: {
         '4': '1rem',
@@ -82,11 +92,6 @@ module.exports = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
-      },
-      backgroundImage: {
-        'gradient-1': 'linear-gradient(135deg, hsl(210, 75%, 45%) 0%, hsl(210, 70%, 35%) 100%)',
-        'gradient-2': 'linear-gradient(135deg, hsl(200, 20%, 98%) 0%, hsl(210, 30%, 90%) 100%)',
-        'button-border-gradient': 'linear-gradient(135deg, hsl(210, 75%, 45%) 0%, hsl(210, 60%, 35%) 100%)',
       },
       keyframes: {
         "accordion-down": {
